@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -11,12 +11,12 @@
     <header class="topbar">
       <div class="title">Dibujo Kids</div>
       <div class="top-actions">
-        <button id="btn-undo" class="icon-btn" aria-label="Deshacer">↶</button>
-        <button id="btn-redo" class="icon-btn" aria-label="Rehacer">↷</button>
-        <button id="btn-clear" class="icon-btn danger" aria-label="Limpiar">🗑</button>
-        <button id="btn-save" class="icon-btn" aria-label="Guardar">💾</button>
-        <button id="btn-gallery" class="icon-btn" aria-label="Galería">🖼</button>
-        <button id="btn-export" class="icon-btn" aria-label="Exportar">⬇</button>
+        <button id="btn-undo" class="icon-btn" aria-label="Deshacer" title="Deshacer">&#8617;</button>
+        <button id="btn-redo" class="icon-btn" aria-label="Rehacer" title="Rehacer">&#8618;</button>
+        <button id="btn-clear" class="icon-btn danger" aria-label="Limpiar" title="Limpiar">&#128465;</button>
+        <button id="btn-save" class="icon-btn" aria-label="Guardar" title="Guardar">&#128190;</button>
+        <button id="btn-gallery" class="icon-btn" aria-label="Galería" title="Galería">&#128444;</button>
+        <button id="btn-export" class="icon-btn" aria-label="Exportar" title="Exportar">&#11015;</button>
       </div>
     </header>
 
@@ -32,19 +32,19 @@
         <span>Color</span>
       </button>
       <button class="tool-btn" data-panel="brushes" id="tool-brushes">
-        <span class="tool-icon">🖌</span>
+        <span class="tool-icon">&#128396;</span>
         <span id="current-brush-label">Crayón</span>
       </button>
       <button class="tool-btn" data-panel="stamps" id="tool-stamps">
-        <span class="tool-icon">⭐</span>
+        <span class="tool-icon">&#11088;</span>
         <span>Sellos</span>
       </button>
       <button class="tool-btn" id="tool-fill">
-        <span class="tool-icon">🪣</span>
+        <span class="tool-icon">&#129130;</span>
         <span>Relleno</span>
       </button>
       <button class="tool-btn" id="tool-eraser">
-        <span class="tool-icon">🧽</span>
+        <span class="tool-icon">&#129529;</span>
         <span>Borrador</span>
       </button>
     </nav>
@@ -68,7 +68,7 @@
       <div class="panel-title">Sellos</div>
       <div class="stamp-preview-row">
         <canvas id="stamp-preview" width="120" height="120"></canvas>
-        <button id="btn-rotate-stamp" class="rotate-btn">Girar ↑</button>
+        <button id="btn-rotate-stamp" class="rotate-btn">Girar &#8593;</button>
       </div>
       <div class="stamp-grid" id="stamp-grid"></div>
       <div class="panel-subtitle">Tamaño</div>

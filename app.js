@@ -6,7 +6,7 @@
   const COLORS = [
     ["Rojo", "#F44336"], ["Naranja", "#FF9800"], ["Amarillo", "#FFEB3B"], ["Verde", "#4CAF50"],
     ["Azul", "#2196F3"], ["Celeste", "#03A9F4"], ["Morado", "#9C27B0"], ["Rosa", "#E91E63"],
-    ["Marr?n", "#795548"], ["Negro", "#000000"], ["Gris", "#9E9E9E"], ["Blanco", "#FFFFFF"],
+    ["Marrón", "#795548"], ["Negro", "#000000"], ["Gris", "#9E9E9E"], ["Blanco", "#FFFFFF"],
   ];
   const DEFAULT_COLOR = "#2196F3";
   const TONE_COUNT = 14;
@@ -67,18 +67,18 @@
 
   // ---------- Brushes ----------
   const BRUSHES = [
-    {id:"crayon", label:"Cray?n", alpha:1, factor:1.0, style:"grano"},
+    {id:"crayon", label:"Crayón", alpha:1, factor:1.0, style:"grano"},
     {id:"rotulador", label:"Rotulador", alpha:1, factor:1.6, style:"plano"},
     {id:"acuarela", label:"Acuarela", alpha:0.35, factor:2.0, style:"agua"},
-    {id:"lapiz", label:"L?piz", alpha:0.85, factor:0.55, style:"fino"},
+    {id:"lapiz", label:"Lápiz", alpha:0.85, factor:0.55, style:"fino"},
     {id:"pincel", label:"Pincel", alpha:0.82, factor:1.8, style:"pincel"},
     {id:"esponja", label:"Esponja", alpha:0.35, factor:2.4, style:"esponja"},
     {id:"purpurina", label:"Purpurina", alpha:0.35, factor:2.0, style:"purpurina"},
-    {id:"acrilico", label:"Acr?lico", alpha:1, factor:1.9, style:"acrilico"},
-    {id:"oleo", label:"?leo", alpha:0.98, factor:2.3, style:"oleo"},
+    {id:"acrilico", label:"Acrílico", alpha:1, factor:1.9, style:"acrilico"},
+    {id:"oleo", label:"Óleo", alpha:0.98, factor:2.3, style:"oleo"},
     {id:"fibron", label:"Fibron", alpha:1, factor:0.8, style:"fibron"},
     {id:"marcador", label:"Marcador", alpha:0.82, factor:1.9, style:"marcador"},
-    {id:"tempera", label:"T?mpera", alpha:0.96, factor:2.1, style:"tempera"},
+    {id:"tempera", label:"Témpera", alpha:0.96, factor:2.1, style:"tempera"},
     {id:"gouache", label:"Gouache", alpha:0.98, factor:1.9, style:"gouache"},
     {id:"pastel", label:"Pastel", alpha:0.52, factor:1.6, style:"pastel"},
     {id:"tinta", label:"Tinta", alpha:1, factor:0.65, style:"tinta"},
@@ -89,20 +89,20 @@
 
   // ---------- Stamps ----------
   const STAMPS = [
-    {id:"sello_circulo", label:"C?rculo", shape:"circulo"},
+    {id:"sello_circulo", label:"Círculo", shape:"circulo"},
     {id:"sello_cuadrado", label:"Cuadrado", shape:"cuadrado"},
-    {id:"sello_triangulo", label:"Tri?ngulo", shape:"triangulo"},
-    {id:"sello_rectangulo", label:"Rect?ngulo", shape:"rectangulo"},
+    {id:"sello_triangulo", label:"Triángulo", shape:"triangulo"},
+    {id:"sello_rectangulo", label:"Rectángulo", shape:"rectangulo"},
     {id:"sello_rombo", label:"Rombo", shape:"rombo"},
     {id:"sello_estrella", label:"Estrella", shape:"estrella"},
-    {id:"sello_corazon", label:"Coraz?n", shape:"corazon"},
+    {id:"sello_corazon", label:"Corazón", shape:"corazon"},
     {id:"sello_flor", label:"Flor", shape:"flor"},
     {id:"sello_sol", label:"Sol", shape:"sol"},
     {id:"sello_luna", label:"Luna", shape:"luna"},
     {id:"sello_nube", label:"Nube", shape:"nube"},
     {id:"sello_gota", label:"Gota", shape:"gota"},
     {id:"sello_rayo", label:"Rayo", shape:"rayo"},
-    {id:"sello_arbol", label:"?rbol", shape:"arbol"},
+    {id:"sello_arbol", label:"Árbol", shape:"arbol"},
     {id:"sello_mariposa", label:"Mariposa", shape:"mariposa"},
     {id:"sello_carita", label:"Carita", shape:"carita"},
   ];
@@ -910,7 +910,7 @@
     const cont = $('gallery-list');
     cont.innerHTML = '';
     if(!list.length){
-      cont.innerHTML = '<div style="padding:12px;color:#666;">Todav?a no hay dibujos guardados.</div>';
+      cont.innerHTML = '<div style="padding:12px;color:#666;">Todavía no hay dibujos guardados.</div>';
       return;
     }
     list.forEach(item => {
@@ -926,7 +926,7 @@
       open.textContent = 'Abrir';
       open.addEventListener('click', async () => {
         if(state.dirty && state.strokes.length){
-          const ok = await askConfirm('?Abrir este dibujo?');
+          const ok = await askConfirm('¿Abrir este dibujo?');
           if(!ok) return;
         }
         loadDrawing(item.data);
@@ -936,7 +936,7 @@
       del.className = 'modal-btn';
       del.textContent = 'Borrar';
       del.addEventListener('click', async () => {
-        const ok = await askConfirm('?Borrar este dibujo?');
+        const ok = await askConfirm('¿Borrar este dibujo?');
         if(!ok) return;
         const next = loadGallery().filter(x => x.id !== item.id);
         saveGallery(next);
@@ -1005,7 +1005,7 @@
     $('btn-undo').addEventListener('click', undo);
     $('btn-redo').addEventListener('click', redo);
     $('btn-clear').addEventListener('click', async () => {
-      const ok = await askConfirm('?Borrar todo el dibujo?');
+      const ok = await askConfirm('¿Borrar todo el dibujo?');
       if(ok) clearCanvas();
     });
     $('btn-save').addEventListener('click', saveCurrent);
