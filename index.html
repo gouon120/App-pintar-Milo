@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Dibujo Kids</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="title">Dibujo Kids</div>
+      <div class="top-actions">
+        <button id="btn-undo" class="icon-btn" aria-label="Deshacer">↶</button>
+        <button id="btn-redo" class="icon-btn" aria-label="Rehacer">↷</button>
+        <button id="btn-clear" class="icon-btn danger" aria-label="Limpiar">🗑</button>
+        <button id="btn-save" class="icon-btn" aria-label="Guardar">💾</button>
+        <button id="btn-gallery" class="icon-btn" aria-label="Galería">🖼</button>
+        <button id="btn-export" class="icon-btn" aria-label="Exportar">⬇</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="paper"></canvas>
+      </div>
+    </main>
+
+    <nav class="toolbar">
+      <button class="tool-btn active" data-panel="colors" id="tool-colors">
+        <span class="swatch" id="current-color-swatch"></span>
+        <span>Color</span>
+      </button>
+      <button class="tool-btn" data-panel="brushes" id="tool-brushes">
+        <span class="tool-icon">🖌</span>
+        <span id="current-brush-label">Crayón</span>
+      </button>
+      <button class="tool-btn" data-panel="stamps" id="tool-stamps">
+        <span class="tool-icon">⭐</span>
+        <span>Sellos</span>
+      </button>
+      <button class="tool-btn" id="tool-fill">
+        <span class="tool-icon">🪣</span>
+        <span>Relleno</span>
+      </button>
+      <button class="tool-btn" id="tool-eraser">
+        <span class="tool-icon">🧽</span>
+        <span>Borrador</span>
+      </button>
+    </nav>
+
+    <section class="panel" id="panel-colors">
+      <div class="panel-title">Color</div>
+      <div class="colors-grid" id="base-colors"></div>
+      <div class="tones-row" id="tones-row"></div>
+      <div class="panel-subtitle">Tamaño</div>
+      <div class="sizes-row" id="color-sizes"></div>
+    </section>
+
+    <section class="panel hidden" id="panel-brushes">
+      <div class="panel-title">Pincel</div>
+      <div class="brush-grid" id="brush-grid"></div>
+      <div class="panel-subtitle">Tamaño</div>
+      <div class="sizes-row" id="brush-sizes"></div>
+    </section>
+
+    <section class="panel hidden" id="panel-stamps">
+      <div class="panel-title">Sellos</div>
+      <div class="stamp-preview-row">
+        <canvas id="stamp-preview" width="120" height="120"></canvas>
+        <button id="btn-rotate-stamp" class="rotate-btn">Girar ↑</button>
+      </div>
+      <div class="stamp-grid" id="stamp-grid"></div>
+      <div class="panel-subtitle">Tamaño</div>
+      <div class="sizes-row" id="stamp-sizes"></div>
+    </section>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div id="modal-text" class="modal-text"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="modal-btn">No</button>
+        <button id="modal-ok" class="modal-btn ok">Sí</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gallery" class="modal hidden">
+    <div class="modal-card gallery-card">
+      <div class="gallery-header">
+        <div class="modal-text">Mis dibujos</div>
+        <button id="gallery-close" class="modal-btn">Cerrar</button>
+      </div>
+      <div id="gallery-list" class="gallery-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
